@@ -1,0 +1,5 @@
+package cleaning
+
+class CleaningApp {
+
+}

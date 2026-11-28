@@ -1,0 +1,14 @@
+﻿# sbt
+target/
+project/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Scala tools
+.bsp/
+.metals/
+
+# Environment variables
+.env
