@@ -18,8 +18,8 @@ object KafkaSink {
           .trigger(trigger)
           .foreachBatch { (batch: DataFrame, id: Long) =>
             if (!batch.isEmpty) {
-              println(s"\n=== Batch $id: ${batch.count()} clean products ===")
-              batch.toJSON.collect().foreach(println)
+              println(s"\n=== Batch $id: ${batch.count()} clean products (showing first 3) ===")
+              batch.limit(3).toJSON.collect().foreach(println)
             }
           }
           .start()
