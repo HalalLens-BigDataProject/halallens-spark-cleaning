@@ -11,8 +11,8 @@ object CleaningApp {
     val spark = SparkConfig.session()
     val generic = SparkConfig.conf.getStringList("cleaning.generic-tags").asScala.toSeq
 
-    val raw   = KafkaSource.read(spark)                 // 1. read raw products
-    val clean = DataCleaner.clean(raw, generic)         // 2. clean them
-    KafkaSink.write(clean).awaitTermination()           // 3. write clean products
+    val raw   = KafkaSource.read(spark)
+    val clean = DataCleaner.clean(raw, generic)
+    KafkaSink.write(clean).awaitTermination()
   }
 }
